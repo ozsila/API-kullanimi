@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportFuel | Profesyonel Spor Mağazası</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo" id="logo-refresh">
+                <i class="fa-solid fa-dumbbell"></i>
+                <span>SPORT<span class="logo-accent">FUEL</span></span>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="nav-cat-link active" data-category="all">TÜMÜ</a>
+                <a href="#" class="nav-cat-link" data-category="Koşu">KOŞU</a>
+                <a href="#" class="nav-cat-link" data-category="Fitness">FİTNESS</a>
+                <a href="#" class="nav-cat-link" data-category="Futbol">FUTBOL</a>
+                <a href="#" class="nav-cat-link" data-category="Basketbol">BASKETBOL</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn-theme-toggle" aria-label="Tema Değiştir">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="cart-trigger" class="btn-cart-trigger">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+        <div class="content-container">
+            
+            <aside class="sidebar-panel">
+                <div class="panel-card">
+                    <h2 id="form-title"><i class="fa-solid fa-square-plus"></i> Ürün Yönetimi</h2>
+                    <p class="panel-subtitle">Mağaza vitrinine yeni spor ekipmanı ekleyin veya güncelleyin.</p>
+                    
+                    <form id="product-form" novalidate>
+                        <input type="hidden" id="product-id">
+                        
+                        <div class="form-group">
+                            <label for="product-name">Ürün Adı</label>
+                            <input type="text" id="product-name" required placeholder="Örn: Nike Zoom Pegasus Fly">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="product-price">Satış Fiyatı (TL)</label>
+                            <div class="price-input-wrapper">
+                                <input type="number" id="product-price" required placeholder="2450" min="1">
+                                <span class="currency-label">TL</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-category">Spor Kategorisi</label>
+                            <select id="product-category" required>
+                                <option value="" disabled selected>Kategori Seçiniz</option>
+                                <option value="Koşu">Koşu</option>
+                                <option value="Fitness">Fitness</option>
+                                <option value="Futbol">Futbol</option>
+                                <option value="Basketbol">Basketbol</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-image">Ürün Görsel Linki</label>
+                            <input type="url" id="product-image" placeholder="https://images.unsplash.com/...">
+                        </div>
+
+                        <div class="form-actions-stack">
+                            <button type="submit" id="btn-submit" class="btn btn-primary">Vitrini Güncelle</button>
+                            <button type="button" id="btn-cancel" class="btn btn-light hidden">Değişiklikleri İptal Et</button>
+                        </div>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="catalog-panel">
+                <div class="catalog-header">
+                    <div class="search-bar-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-input" placeholder="Vitrinde ürün, marka veya spor dalı ara...">
+                    </div>
+                    <div class="select-filter-wrapper">
+                        <select id="filter-category-select">
+                            <option value="all">Tüm Kategoriler (Hızlı Filtre)</option>
+                            <option value="Koşu">Koşu</option>
+                            <option value="Fitness">Fitness</option>
+                            <option value="Futbol">Futbol</option>
+                            <option value="Basketbol">Basketbol</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="loading" class="loading-state hidden">
+                    <div class="pulse-spinner"></div>
+                    <p>Spor Reyonları Düzenleniyor...</p>
+                </div>
+
+                <div id="product-list" class="products-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <div id="cart-drawer" class="drawer-overlay hidden">
+        <div class="drawer-container">
+            <div class="drawer-header">
+                <h3><i class="fa-solid fa-bag-shopping"></i> Alışveriş Sepetiniz (<span id="cart-drawer-count">0</span>)</h3>
+                <button id="cart-close" class="btn-drawer-close" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="drawer-body">
+                <div id="cart-items-container" class="cart-items-list"></div>
+            </div>
+            
+            <div class="drawer-footer">
+                <div class="summary-line">
+                    <span>Ara Toplam</span>
+                    <span id="cart-total-price">0,00 TL</span>
+                </div>
+                <div class="drawer-actions">
+                    <button id="btn-clear-cart" class="btn btn-light-danger"><i class="fa-solid fa-trash-can"></i> Temizle</button>
+                    <button id="btn-checkout" class="btn btn-primary-action">Alışverişi Tamamla <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
